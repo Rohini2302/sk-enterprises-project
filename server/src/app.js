@@ -1,0 +1,30 @@
+const express = require("express");
+const cors = require("cors");
+const authRoutes = require("./routes/auth.routes");
+const userRoutes = require("./routes/user.routes");
+const siteRoutes = require("./routes/site.routes");
+const taskRoutes = require("./routes/task.routes");
+const serviceRoutes = require("./routes/service.routes");
+const rosterRoutes = require("./routes/roster.routes");
+const alertRoutes = require("./routes/alert.routes");
+const upgradeRoutes = require("./routes/upgrade.routes");
+const onboardingRoutes = require("./routes/onboarding.routes");
+const clientRoutes = require("./routes/client.routes");
+const supervisorRoutes = require("./routes/supervisor.routes");
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/sites", siteRoutes);
+app.use("/api/tasks", taskRoutes);
+app.use("/api/services", serviceRoutes);
+app.use("/api/rosters", rosterRoutes);
+app.use("/api/alerts", alertRoutes);
+app.use("/api/upgrade", upgradeRoutes);
+app.use("/api/onboarding", onboardingRoutes);
+app.use("/api/clients", clientRoutes);
+app.use("/api/supervisors", supervisorRoutes);
+
+module.exports = app;
